@@ -2,7 +2,7 @@
 export const initialSettings = {
   company_name: 'Joy Manpower Solution',
   tagline: 'Overseas Recruitment Services • Saudi Arabia & Dubai',
-  logo_url: '',
+  logo_url: '/logo.jpeg',
   phone: '+91 90033 80233',
   whatsapp: '+919003380233',
   whatsapp_display: '+91 90033 80233',

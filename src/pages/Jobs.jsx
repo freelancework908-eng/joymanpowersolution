@@ -112,14 +112,14 @@ export const Jobs = () => {
   return (
     <div className="space-y-8 sm:space-y-12 pb-16 w-full bg-white">
       {/* Header Banner */}
-      <section className="bg-[#26075D] text-white py-12 sm:py-16 border-b border-[#3E0F87]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-[#26075D] text-white py-10 sm:py-16 border-b border-[#3E0F87]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#FFC900] text-xs font-black border border-white/20">
             <ShieldCheck className="w-4 h-4 text-[#FFC900]" />
             <span>Verified Gulf Corporate Vacancies</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
             Foreign Job Vacancies: Saudi Arabia & Dubai
           </h1>
 
@@ -142,33 +142,33 @@ export const Jobs = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-6">
           {/* Controls Bar */}
-          <div className="bg-[#F7F4FC] p-4 sm:p-5 rounded-2xl border border-[#DDD0F3] shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+          <div className="bg-[#F7F4FC] p-3 sm:p-5 rounded-2xl border border-[#DDD0F3] shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 sm:gap-4">
             {/* Country Selector */}
-            <div className="flex items-center gap-1.5 p-1 bg-white rounded-xl border border-[#DDD0F3] shrink-0">
+            <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 bg-white rounded-xl border border-[#DDD0F3] shrink-0">
               {['All', 'Saudi Arabia', 'UAE'].map((c) => (
                 <button
                   key={c}
                   onClick={() => setCountryFilter(c)}
-                  className={`px-3 sm:px-4 py-2 rounded-lg text-xs font-black transition-all ${
+                  className={`px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-black transition-all text-center ${
                     countryFilter === c
                       ? 'bg-[#321078] text-[#FFC900] shadow-sm'
                       : 'text-[#58617F] hover:text-[#26075D]'
                   }`}
                 >
-                  {c === 'All' ? 'All Countries' : c === 'UAE' ? '🇦🇪 UAE (Dubai)' : '🇸🇦 Saudi Arabia'}
+                  {c === 'All' ? 'All' : c === 'UAE' ? '🇦🇪 UAE' : '🇸🇦 Saudi'}
                 </button>
               ))}
             </div>
 
             {/* Keyword Search Input */}
-            <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-md">
+            <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-full lg:max-w-md">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search job title, role, trade..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-24 py-2.5 rounded-xl border border-[#DDD0F3] text-xs sm:text-sm text-[#252039] bg-white focus:outline-none focus:border-[#321078]"
+                className="w-full pl-9 pr-24 py-2.5 rounded-xl border border-[#DDD0F3] text-base sm:text-sm text-[#252039] bg-white focus:outline-none focus:border-[#321078]"
               />
               <button
                 type="submit"
@@ -179,11 +179,11 @@ export const Jobs = () => {
             </form>
 
             {/* Category Dropdown */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-[#DDD0F3] text-xs font-bold text-[#252039] bg-white focus:outline-none focus:border-[#321078]"
+                className="w-full sm:w-auto flex-1 px-3 py-2.5 rounded-xl border border-[#DDD0F3] text-base sm:text-sm font-bold text-[#252039] bg-white focus:outline-none focus:border-[#321078]"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -196,7 +196,7 @@ export const Jobs = () => {
                 <button
                   onClick={handleResetFilters}
                   title="Reset Filters"
-                  className="p-2 rounded-xl text-slate-500 hover:text-[#321078] bg-white border border-[#DDD0F3]"
+                  className="p-2.5 rounded-xl text-slate-500 hover:text-[#321078] bg-white border border-[#DDD0F3] shrink-0"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>

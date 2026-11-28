@@ -138,10 +138,15 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
   const cleanWhatsApp = (settings?.whatsapp_number || '919876543210').replace(/[^0-9]/g, '')
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#140233]/70 backdrop-blur-xs overflow-y-auto animate-fadeIn">
-      <div className="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-[#DDD0F3] overflow-hidden my-4 sm:my-8">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#140233]/70 backdrop-blur-xs overflow-y-auto animate-fadeIn">
+      <div 
+        className="fixed inset-0" 
+        onClick={resetForm}
+        aria-hidden="true"
+      />
+      <div className="relative bg-white rounded-t-3xl sm:rounded-3xl max-w-xl w-full max-h-[92vh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-[#DDD0F3] overflow-hidden my-0 sm:my-8 z-10">
         {/* Header with Deep Purple */}
-        <div className="bg-[#26075D] text-white p-5 sm:p-6 flex items-start justify-between border-b border-[#3E0F87]">
+        <div className="bg-[#26075D] text-white p-4 sm:p-6 flex items-start justify-between border-b border-[#3E0F87] shrink-0">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#FFC900] bg-white/10 px-2.5 py-0.5 rounded-full border border-white/20">
@@ -152,7 +157,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                 {job?.country}
               </span>
             </div>
-            <h2 className="text-lg sm:text-xl font-black text-white leading-snug">
+            <h2 className="text-base sm:text-xl font-black text-white leading-snug">
               {job?.title || 'Apply for Overseas Vacancy'}
             </h2>
             <p className="text-xs text-slate-300 mt-1 flex items-center gap-1.5 font-medium">
@@ -162,7 +167,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
           </div>
           <button
             onClick={resetForm}
-            className="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+            className="text-white/80 hover:text-white p-2 rounded-xl hover:bg-white/10 transition-colors touch-manipulation shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -170,7 +175,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 sm:p-6 max-h-[75vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 overscroll-contain">
           {submittedData ? (
             /* Success State */
             <div className="text-center py-6 space-y-4">
@@ -266,7 +271,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                     placeholder="e.g. Rahul Sharma"
                     value={formData.candidate_name}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                    className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                   />
                 </div>
 
@@ -281,7 +286,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                     placeholder="+91 98765 43210"
                     value={formData.mobile}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                    className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                   />
                 </div>
               </div>
@@ -299,7 +304,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                     placeholder="name@example.com"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                    className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                   />
                 </div>
 
@@ -314,7 +319,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                     placeholder="e.g. 4 Years"
                     value={formData.experience}
                     onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                    className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                   />
                 </div>
               </div>
@@ -331,7 +336,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                   placeholder="e.g. Mumbai, Maharashtra"
                   value={formData.current_location}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                  className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                 />
               </div>
 
@@ -350,7 +355,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                   />
                   <label
                     htmlFor="resume-upload"
-                    className="cursor-pointer flex flex-col items-center justify-center"
+                    className="cursor-pointer flex flex-col items-center justify-center min-h-[64px]"
                   >
                     {resumeFile ? (
                       <div className="flex items-center gap-2 text-[#321078] font-bold text-xs sm:text-sm">
@@ -362,7 +367,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                       </div>
                     ) : (
                       <>
-                        <Upload className="w-7 h-7 text-[#5015A8] mb-2" />
+                        <Upload className="w-6 h-6 text-[#5015A8] mb-1.5" />
                         <span className="text-xs sm:text-sm font-black text-[#321078]">
                           Click to select your resume
                         </span>
@@ -383,7 +388,7 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
                     name="consent"
                     checked={formData.consent}
                     onChange={handleInputChange}
-                    className="mt-0.5 rounded border-slate-300 text-[#321078] focus:ring-[#321078]"
+                    className="mt-0.5 rounded border-slate-300 text-[#321078] focus:ring-[#321078] w-4 h-4 shrink-0"
                   />
                   <span>
                     I confirm that the details provided are accurate and consent to Joy Manpower Solution reviewing my resume for overseas recruitment in UAE and Saudi Arabia.
@@ -392,18 +397,18 @@ export const ApplyModal = ({ job, isOpen, onClose, onSuccess }) => {
               </div>
 
               {/* Actions */}
-              <div className="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
+                  className="w-full sm:w-auto px-5 py-3 sm:py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors text-center"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 text-xs sm:text-sm font-black text-[#26075D] bg-[#FFC900] hover:bg-[#F5B900] rounded-xl shadow-md transition-all inline-flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed active:scale-95"
+                  className="w-full sm:w-auto px-6 py-3 sm:py-2.5 text-xs sm:text-sm font-black text-[#26075D] bg-[#FFC900] hover:bg-[#F5B900] rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed active:scale-95"
                 >
                   {isSubmitting ? (
                     <>

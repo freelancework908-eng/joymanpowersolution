@@ -90,12 +90,12 @@ export const FloatingSocialLinks = () => {
           2. PROMINENT FLOATING WHATSAPP BUTTON (Bottom-Right)
              Matches the reference image with pulsating indicator
          ======================================================== */}
-      <div className="fixed bottom-6 right-5 z-40 flex items-center gap-2">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-5 z-40 flex items-center gap-2">
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2.5 bg-[#16B83D] hover:bg-[#139C34] text-white font-extrabold px-4 py-3 rounded-full shadow-2xl hover:shadow-green-500/40 transition-all transform hover:scale-105 active:scale-95 group"
+          className="flex items-center justify-center gap-2 bg-[#16B83D] hover:bg-[#139C34] text-white font-extrabold w-12 h-12 sm:w-auto sm:px-4 sm:py-3 rounded-full shadow-2xl hover:shadow-green-500/40 transition-all transform hover:scale-105 active:scale-95 group touch-manipulation"
           aria-label="Chat with Us on WhatsApp"
         >
           <span className="relative flex items-center justify-center">
@@ -111,30 +111,37 @@ export const FloatingSocialLinks = () => {
       {/* ========================================================
           3. MOBILE: Compact floating expandable button
          ======================================================== */}
-      <div className="md:hidden fixed bottom-20 right-5 z-30 flex flex-col items-end gap-2">
+      <div className="md:hidden fixed bottom-18 right-4 z-30 flex flex-col items-end gap-2">
         {mobileExpanded && (
-          <div className="flex flex-col gap-2 p-2 bg-[#26075D] rounded-2xl shadow-2xl border border-[#3E0F87] animate-fadeIn">
-            {socialItems.map((social) => (
-              <a
-                key={social.id}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.ariaLabel}
-                className="w-9 h-9 rounded-full bg-[#321078] hover:bg-[#FFC900] text-white hover:text-[#26075D] flex items-center justify-center font-bold text-xs shadow-md"
-              >
-                {social.letter}
-              </a>
-            ))}
-          </div>
+          <>
+            <div
+              className="fixed inset-0 bg-black/40 backdrop-blur-xs z-20 animate-fadeIn"
+              onClick={() => setMobileExpanded(false)}
+            />
+            <div className="relative z-30 flex flex-col gap-2 p-2 bg-[#26075D] rounded-2xl shadow-2xl border border-[#3E0F87] animate-fadeIn">
+              {socialItems.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel}
+                  onClick={() => setMobileExpanded(false)}
+                  className="w-10 h-10 rounded-full bg-[#321078] hover:bg-[#FFC900] text-white hover:text-[#26075D] flex items-center justify-center font-bold text-xs shadow-md touch-manipulation"
+                >
+                  {social.letter}
+                </a>
+              ))}
+            </div>
+          </>
         )}
 
         <button
           onClick={() => setMobileExpanded(!mobileExpanded)}
-          className="w-10 h-10 rounded-full bg-[#321078] text-[#FFC900] flex items-center justify-center shadow-lg border border-[#DDD0F3]"
+          className="w-11 h-11 rounded-full bg-[#321078] text-[#FFC900] flex items-center justify-center shadow-lg border border-[#DDD0F3] relative z-30 touch-manipulation"
           aria-label="Toggle Social Links"
         >
-          {mobileExpanded ? <X className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+          {mobileExpanded ? <X className="w-5 h-5" /> : <Share2 className="w-5 h-5" />}
         </button>
       </div>
     </>

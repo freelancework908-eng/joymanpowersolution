@@ -12,6 +12,7 @@ import {
   Lock
 } from 'lucide-react'
 import { useSettings } from '../../context/SettingsContext'
+import defaultLogo from '../../LOGO.jpeg'
 
 export const Footer = () => {
   const { settings } = useSettings()
@@ -63,21 +64,13 @@ export const Footer = () => {
           {/* Column 1: Company Logo & Identity */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3 group">
-              {settings?.logo_url ? (
-                <div className="w-12 h-12 rounded-xl bg-white border border-[#3E0F87] p-1 flex items-center justify-center shadow-md overflow-hidden">
-                  <img
-                    src={settings.logo_url}
-                    alt={settings.company_name || 'Joy Manpower Solution'}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-              ) : (
-                <div className="w-12 h-12 rounded-xl bg-[#321078] border-2 border-[#FFC900] flex items-center justify-center shadow-md">
-                  <span className="text-xl font-black text-[#FFC900] tracking-tighter">
-                    J<span className="text-white">MS</span>
-                  </span>
-                </div>
-              )}
+              <div className="w-12 h-12 rounded-xl bg-white border border-[#3E0F87] p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+                <img
+                  src={settings?.logo_url || defaultLogo}
+                  alt={settings?.company_name || 'Joy Manpower Solution'}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
               <div>
                 <span className="text-lg font-black text-white tracking-tight block">
                   {settings?.company_name || 'JOY MANPOWER'}

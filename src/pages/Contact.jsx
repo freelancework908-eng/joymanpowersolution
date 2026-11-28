@@ -234,7 +234,7 @@ export const Contact = () => {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="e.g. Ramesh Kumar"
-                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                        className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                       />
                     </div>
 
@@ -249,7 +249,7 @@ export const Contact = () => {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                        className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                       />
                     </div>
                   </div>
@@ -265,7 +265,7 @@ export const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="yourname@example.com"
-                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                        className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                       />
                     </div>
 
@@ -277,7 +277,7 @@ export const Contact = () => {
                         name="targetCountry"
                         value={formData.targetCountry}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-bold text-[#26075D] focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                        className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm font-bold text-[#26075D] focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                       >
                         <option value="UAE">🇦🇪 UAE – Dubai Opportunities</option>
                         <option value="Saudi Arabia">🇸🇦 Saudi Arabia Opportunities</option>
@@ -297,7 +297,7 @@ export const Contact = () => {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Please let us know your trade skill, years of experience, or any questions..."
-                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
+                      className="w-full px-3.5 py-3 sm:py-2.5 bg-white border border-slate-200 rounded-xl text-base sm:text-sm text-slate-800 focus:outline-none focus:border-[#321078] focus:ring-2 focus:ring-[#321078]/20"
                     ></textarea>
                   </div>
 

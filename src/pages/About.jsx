@@ -21,16 +21,16 @@ export const About = () => {
   return (
     <div className="space-y-12 sm:space-y-16 pb-16 w-full bg-white">
       {/* Header Banner */}
-      <section className="bg-[#26075D] text-white py-14 sm:py-20 border-b border-[#3E0F87]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-[#26075D] text-white py-10 sm:py-16 md:py-20 border-b border-[#3E0F87]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#FFC900] text-xs font-black border border-white/20">
             <ShieldCheck className="w-4 h-4 text-[#FFC900]" />
             <span>Authorized Overseas Manpower Consultancy</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
             Specialized Overseas Recruitment for Saudi Arabia & UAE
           </h1>
-          <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-base text-slate-200 max-w-2xl leading-relaxed">
             Joy Manpower Solution provides transparent, reliable, and ethical recruitment pathways for certified technical personnel and trade specialists from India to premier corporate employers in Dubai and Saudi Arabia.
           </p>
         </div>

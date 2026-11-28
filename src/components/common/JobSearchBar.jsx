@@ -68,7 +68,7 @@ export const JobSearchBar = ({ initialFilters = {}, onSearch = null }) => {
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#252039] focus:outline-none cursor-pointer truncate"
+              className="w-full bg-transparent text-base sm:text-sm font-bold text-[#252039] focus:outline-none cursor-pointer truncate"
             >
               <option value="All">All Categories</option>
               {categories.map((cat) => (
@@ -90,7 +90,7 @@ export const JobSearchBar = ({ initialFilters = {}, onSearch = null }) => {
             <select
               value={selectedCountry}
               onChange={(e) => setSelectedCountry(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#252039] focus:outline-none cursor-pointer"
+              className="w-full bg-transparent text-base sm:text-sm font-bold text-[#252039] focus:outline-none cursor-pointer"
             >
               <option value="All">All Destinations</option>
               <option value="UAE">🇦🇪 UAE – Dubai</option>
@@ -109,7 +109,7 @@ export const JobSearchBar = ({ initialFilters = {}, onSearch = null }) => {
             <select
               value={selectedExperience}
               onChange={(e) => setSelectedExperience(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#252039] focus:outline-none cursor-pointer"
+              className="w-full bg-transparent text-base sm:text-sm font-bold text-[#252039] focus:outline-none cursor-pointer"
             >
               <option value="All">All Experience Levels</option>
               <option value="Fresher">Fresher (0–1 Year)</option>

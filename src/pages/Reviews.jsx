@@ -54,13 +54,13 @@ export const Reviews = () => {
   return (
     <div className="w-full bg-[#F4F5F8] pb-16">
       {/* Header Banner */}
-      <section className="bg-[#26075D] text-white py-12 sm:py-16 border-b border-[#3E0F87]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-[#26075D] text-white py-10 sm:py-16 border-b border-[#3E0F87]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#FFC900] text-xs font-black">
             <ShieldCheck className="w-4 h-4 text-[#FFC900]" />
             <span>Documented Candidate Testimonials</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
             Success Stories & Candidate Reviews
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
@@ -82,29 +82,29 @@ export const Reviews = () => {
       <section className="bg-white border-b border-slate-200 py-4 sticky top-16 z-20 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           {/* Country Selector */}
-          <div className="flex items-center gap-1.5 p-1 bg-[#F7F4FC] rounded-xl border border-[#DDD0F3] shrink-0">
+          <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 bg-[#F7F4FC] rounded-xl border border-[#DDD0F3] shrink-0">
             {['All', 'UAE', 'Saudi Arabia'].map((c) => (
               <button
                 key={c}
                 onClick={() => setCountryFilter(c)}
-                className={`px-4 py-2 rounded-lg text-xs font-black transition-all ${
+                className={`px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-black transition-all text-center ${
                   countryFilter === c
                     ? 'bg-[#321078] text-[#FFC900] shadow-sm'
                     : 'text-[#58617F] hover:text-[#26075D]'
                 }`}
               >
-                {c === 'All' ? 'All Countries' : c === 'UAE' ? '🇦🇪 UAE – Dubai' : '🇸🇦 Saudi Arabia'}
+                {c === 'All' ? 'All' : c === 'UAE' ? '🇦🇪 UAE' : '🇸🇦 Saudi'}
               </button>
             ))}
           </div>
 
           {/* Category Filter */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto scrollbar-none pb-1 md:pb-0">
+          <div className="flex items-center gap-2 w-full md:w-auto">
             <span className="text-xs font-bold text-slate-600 shrink-0">Category:</span>
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-white text-[#26075D] focus:outline-none focus:ring-2 focus:ring-[#321078]"
+              className="flex-1 sm:flex-initial px-3.5 py-2 text-base sm:text-xs font-bold rounded-xl border border-slate-200 bg-white text-[#26075D] focus:outline-none focus:ring-2 focus:ring-[#321078]"
             >
               {categories.map((cat) => (
                 <option key={cat} value={cat}>

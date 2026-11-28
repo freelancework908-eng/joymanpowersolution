@@ -19,6 +19,7 @@ import {
 import { useSettings } from '../../context/SettingsContext'
 import { settingsService } from '../../services/settingsService'
 import { storageService } from '../../services/storageService'
+import defaultLogo from '../../LOGO.jpeg'
 
 export const AdminSettings = () => {
   const { settings, refreshSettings } = useSettings()
@@ -220,14 +221,14 @@ export const AdminSettings = () => {
 
             <div className="sm:col-span-2 space-y-2">
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                Company Logo (Stored in Backblaze B2)
+                Company Logo
               </label>
               
               <div className="flex items-center gap-4">
-                {(logoPreview || formData.logo_url) ? (
-                  <div className="w-16 h-16 rounded-xl border border-slate-200 p-1 bg-slate-50 flex items-center justify-center shrink-0 overflow-hidden">
+                {(logoPreview || formData.logo_url || defaultLogo) ? (
+                  <div className="w-16 h-16 rounded-xl border border-slate-200 p-1 bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
                     <img
-                      src={logoPreview || formData.logo_url}
+                      src={logoPreview || formData.logo_url || defaultLogo}
                       alt="Logo preview"
                       className="max-w-full max-h-full object-contain"
                     />

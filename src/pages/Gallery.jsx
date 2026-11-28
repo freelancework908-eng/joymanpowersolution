@@ -30,13 +30,13 @@ export const Gallery = () => {
   return (
     <div className="w-full bg-[#F4F5F8] space-y-10 sm:space-y-14 pb-16">
       {/* Header Banner */}
-      <section className="bg-[#26075D] text-white py-12 sm:py-16 border-b border-[#3E0F87]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <section className="bg-[#26075D] text-white py-10 sm:py-16 border-b border-[#3E0F87]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-[#FFC900] text-xs font-black border border-white/20">
             <ShieldCheck className="w-4 h-4 text-[#FFC900]" />
             <span>Documented Recruitment Operations</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
             Recruitment Activity & Drive Gallery
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
@@ -157,17 +157,17 @@ export const Gallery = () => {
               </button>
             </div>
             
-            <div className="p-6 pt-2 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 sm:p-6 pt-2 space-y-3">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <span className="px-3 py-0.5 rounded-full bg-[#F7F4FC] text-[#321078] text-xs font-black uppercase tracking-wider border border-[#DDD0F3]">
                   {activeModalItem.category}
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                   <Link
                     to="/jobs"
                     onClick={() => setActiveModalItem(null)}
-                    className="inline-flex items-center gap-1.5 bg-[#FFC900] hover:bg-[#F5B900] text-[#26075D] font-black text-xs px-4 py-2 rounded-xl shadow-xs transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#FFC900] hover:bg-[#F5B900] text-[#26075D] font-black text-xs px-4 py-2.5 rounded-xl shadow-xs transition-colors text-center"
                   >
                     <FileText className="w-3.5 h-3.5 stroke-[2.5]" />
                     <span>Apply for Overseas Jobs</span>
@@ -177,7 +177,7 @@ export const Gallery = () => {
                     href="https://wa.me/919003380233?text=Hello%20Joy%20Manpower%20Solution,%20I%20am%20inquiring%20about%20the%20recruitment%20drive%20featured%20in%20your%20gallery."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-[#16B83D] hover:bg-[#139c34] text-white font-bold text-xs px-4 py-2 rounded-xl shadow-xs transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#16B83D] hover:bg-[#139c34] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-xs transition-colors text-center"
                   >
                     <span>WhatsApp Coordinator</span>
                     <ExternalLink className="w-3.5 h-3.5" />

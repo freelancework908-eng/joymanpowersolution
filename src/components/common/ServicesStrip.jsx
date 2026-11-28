@@ -59,24 +59,27 @@ export const ServicesStrip = () => {
         </div>
 
         {/* 5 Services Strip */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
-          {services.map((service) => {
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6 lg:gap-8">
+          {services.map((service, index) => {
             const Icon = service.icon
+            const isLastOnMobile = index === 4
             return (
               <div
                 key={service.id}
-                className="flex flex-col items-center text-center p-4 rounded-2xl bg-[#F7F4FC] hover:bg-white border border-[#E9EBF0] hover:border-[#321078] hover:shadow-lg transition-all duration-200 group"
+                className={`flex flex-col items-center text-center p-3.5 sm:p-4 rounded-2xl bg-[#F7F4FC] hover:bg-white border border-[#E9EBF0] hover:border-[#321078] hover:shadow-lg transition-all duration-200 group ${
+                  isLastOnMobile ? 'col-span-2 sm:col-span-1 max-w-xs mx-auto w-full' : ''
+                }`}
               >
                 {/* Circular Purple Icon with White Symbol */}
-                <div className="w-16 h-16 rounded-full bg-[#321078] group-hover:bg-[#5015A8] text-white flex items-center justify-center shadow-md mb-3.5 transform group-hover:scale-110 transition-transform">
-                  <Icon className="w-7 h-7 text-[#FFC900]" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#321078] group-hover:bg-[#5015A8] text-white flex items-center justify-center shadow-md mb-2.5 sm:mb-3.5 transform group-hover:scale-110 transition-transform">
+                  <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-[#FFC900]" />
                 </div>
 
-                <h3 className="font-extrabold text-[#26075D] text-sm leading-snug group-hover:text-[#321078] transition-colors">
+                <h3 className="font-extrabold text-[#26075D] text-xs sm:text-sm leading-snug group-hover:text-[#321078] transition-colors">
                   {service.title}
                 </h3>
 
-                <p className="text-[11px] text-[#58617F] mt-1.5 leading-relaxed line-clamp-2">
+                <p className="text-[10px] sm:text-[11px] text-[#58617F] mt-1 sm:mt-1.5 leading-relaxed line-clamp-2">
                   {service.description}
                 </p>
               </div>

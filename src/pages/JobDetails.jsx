@@ -137,7 +137,7 @@ export const JobDetails = () => {
         </div>
 
         {/* Job Header Hero Box */}
-        <div className="bg-white rounded-3xl border border-[#DDD0F3] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-3xl border border-[#DDD0F3] p-4 sm:p-8 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
@@ -167,7 +167,7 @@ export const JobDetails = () => {
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#26075D] tracking-tight leading-snug">
+              <h1 className="text-xl sm:text-3xl md:text-4xl font-black text-[#26075D] tracking-tight leading-snug">
                 {job.title}
               </h1>
 

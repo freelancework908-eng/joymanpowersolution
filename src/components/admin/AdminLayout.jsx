@@ -15,9 +15,12 @@ import {
   Settings
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { useSettings } from '../../context/SettingsContext'
+import defaultLogo from '../../LOGO.jpeg'
 
 export const AdminLayout = () => {
   const { user, logout, isSupabaseConfigured } = useAuth()
+  const { settings } = useSettings()
   const location = useLocation()
   const navigate = useNavigate()
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
@@ -39,25 +42,35 @@ export const AdminLayout = () => {
     navigate('/admin/login')
   }
 
+  const logoSrc = settings?.logo_url || defaultLogo
+
   return (
     <div className="min-h-screen bg-[#F4F5F8] flex flex-col md:flex-row">
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-[#26075D] text-white p-4 flex items-center justify-between border-b border-[#3E0F87] sticky top-0 z-40">
+      <div className="md:hidden bg-[#26075D] text-white p-3.5 flex items-center justify-between border-b border-[#3E0F87] sticky top-0 z-40">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#FFC900] flex items-center justify-center font-black text-sm text-[#26075D]">
-            JMS
+          <div className="w-8 h-8 rounded-lg bg-white p-0.5 flex items-center justify-center overflow-hidden shrink-0 border border-white/20">
+            <img src={logoSrc} alt="Logo" className="max-h-full max-w-full object-contain" />
           </div>
-          <span className="font-bold text-sm tracking-tight text-white">Admin CMS</span>
+          <span className="font-black text-sm tracking-tight text-white">Joy Manpower Admin</span>
         </div>
 
         <button
           onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-          className="p-1.5 rounded-lg bg-[#321078] text-white"
+          className="p-2 rounded-xl bg-[#321078] text-white hover:bg-[#3E0F87] transition-colors"
           aria-label="Toggle admin sidebar"
         >
           {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
+
+      {/* Mobile Backdrop Overlay */}
+      {mobileSidebarOpen && (
+        <div 
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 md:hidden animate-fadeIn"
+          onClick={() => setMobileSidebarOpen(false)}
+        />
+      )}
 
       {/* Sidebar for Desktop & Mobile */}
       <aside
@@ -68,10 +81,8 @@ export const AdminLayout = () => {
         <div className="p-5 space-y-6 overflow-y-auto">
           {/* Logo / Brand */}
           <div className="flex items-center gap-3 pb-5 border-b border-white/10">
-            <div className="w-10 h-10 rounded-xl bg-[#FFC900] flex items-center justify-center shadow-md">
-              <span className="text-lg font-black text-[#26075D]">
-                J<span className="text-[#5015A8]">MS</span>
-              </span>
+            <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden border border-white/20">
+              <img src={logoSrc} alt="Logo" className="max-h-full max-w-full object-contain" />
             </div>
             <div>
               <div className="text-sm font-black text-white tracking-tight leading-tight">

@@ -107,18 +107,18 @@ export const Home = () => {
             </div>
 
             {/* Destination Filter Tabs */}
-            <div className="inline-flex p-1 bg-[#F7F4FC] rounded-2xl border border-[#DDD0F3] shrink-0 self-start md:self-auto">
+            <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex p-1 bg-[#F7F4FC] rounded-2xl border border-[#DDD0F3] shrink-0 self-stretch sm:self-auto">
               {['All', 'Saudi Arabia', 'UAE'].map((c) => (
                 <button
                   key={c}
                   onClick={() => setSelectedCountry(c)}
-                  className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
+                  className={`px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all text-center ${
                     selectedCountry === c
                       ? 'bg-[#321078] text-[#FFC900] shadow-sm'
                       : 'text-[#58617F] hover:text-[#26075D]'
                   }`}
                 >
-                  {c === 'All' ? 'All Jobs' : c === 'UAE' ? '🇦🇪 Dubai (UAE)' : '🇸🇦 Saudi Arabia'}
+                  {c === 'All' ? 'All Jobs' : c === 'UAE' ? '🇦🇪 UAE' : '🇸🇦 Saudi'}
                 </button>
               ))}
             </div>

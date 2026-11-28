@@ -125,7 +125,7 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
         {/* Video Shorts Carousel / Responsive Grid */}
         <div
           ref={carouselRef}
-          className="flex gap-4 sm:gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none snap-x snap-mandatory"
+          className="flex gap-3.5 sm:gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-x"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {reviews.map((review) => {
@@ -133,7 +133,7 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
             return (
               <div
                 key={review.id}
-                className="w-[260px] sm:w-[280px] md:w-[300px] shrink-0 snap-start"
+                className="w-[230px] xs:w-[260px] sm:w-[280px] md:w-[300px] shrink-0 snap-start"
               >
                 <ReviewVideoCard
                   review={review}

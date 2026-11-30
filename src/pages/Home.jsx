@@ -175,9 +175,9 @@ export const Home = () => {
       <ProcessSection />
 
       {/* ========================================================
-          7. CANDIDATE SUCCESS STORIES (Video Testimonials Shorts)
+          7. REELS ABOUT THE JOBS (Video Shorts / Reels)
          ======================================================== */}
-      <ReviewShorts />
+      <ReviewShorts title="Reels About the Jobs" />
 
       {/* ========================================================
           8. WHATSAPP & DIRECT CONSULTATION STRIP

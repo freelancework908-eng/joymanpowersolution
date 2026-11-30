@@ -30,7 +30,7 @@ export const AdminLayout = () => {
     { name: 'Job Vacancies', path: '/admin/jobs', icon: Briefcase },
     { name: 'Candidate Applications', path: '/admin/applications', icon: Users },
     { name: 'Homepage Banner', path: '/admin/banner', icon: ImageIcon },
-    { name: 'Manage Reviews', path: '/admin/reviews', icon: Film },
+    { name: 'Reels About the Jobs', path: '/admin/reviews', icon: Film },
     { name: 'Activity Gallery', path: '/admin/gallery', icon: Images },
     { name: 'Company Settings', path: '/admin/settings', icon: Settings }
   ]

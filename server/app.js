@@ -12,10 +12,24 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Health check endpoint
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', async (_req, res) => {
+  let dbStatus = 'disconnected';
+  let dbError = null;
+  try {
+    const { query } = await import('./db.js');
+    await query('SELECT 1');
+    dbStatus = 'connected';
+  } catch (err) {
+    dbError = err.message;
+  }
+
   res.json({
     status: 'ok',
     service: 'Joy Manpower Solution API',
+    database: {
+      status: dbStatus,
+      error: dbError
+    },
     timestamp: new Date().toISOString()
   });
 });

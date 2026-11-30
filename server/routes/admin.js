@@ -609,15 +609,20 @@ router.post('/reviews', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Video file URL is required' });
     }
 
+    const cleanCountry = (!country || country === 'None' || !country.trim()) ? null : country.trim();
+    const cleanCategory = (!job_category || job_category === 'None' || !job_category.trim()) ? null : job_category.trim();
+    const cleanCandidate = (!candidate_name || candidate_name === 'None' || !candidate_name.trim()) ? null : candidate_name.trim();
+    const cleanTitle = (!testimonial_title || testimonial_title === 'None' || !testimonial_title.trim()) ? null : testimonial_title.trim();
+
     const result = await query(
       `INSERT INTO reviews 
        (candidate_name, country, job_category, testimonial_title, video_url, thumbnail_url, status, created_at, updated_at) 
        VALUES (?, ?, ?, ?, ?, ?, ?, NOW(), NOW());`,
       [
-        candidate_name?.trim() || 'Anonymous Candidate',
-        country || 'UAE',
-        job_category?.trim() || 'General',
-        testimonial_title?.trim() || 'Overseas Success Story',
+        cleanCandidate,
+        cleanCountry,
+        cleanCategory,
+        cleanTitle,
         video_url,
         thumbnail_url || null,
         status || 'published',
@@ -631,7 +636,7 @@ router.post('/reviews', async (req, res) => {
     });
   } catch (err) {
     console.error('[Admin Create Review Error]:', err);
-    return res.status(500).json({ success: false, error: 'Failed to create review' });
+    return res.status(500).json({ success: false, error: err.message || 'Failed to create review' });
   }
 });
 
@@ -648,16 +653,21 @@ router.put('/reviews/:id', async (req, res) => {
       status,
     } = req.body;
 
+    const cleanCountry = (!country || country === 'None' || !country.trim()) ? null : country.trim();
+    const cleanCategory = (!job_category || job_category === 'None' || !job_category.trim()) ? null : job_category.trim();
+    const cleanCandidate = (!candidate_name || candidate_name === 'None' || !candidate_name.trim()) ? null : candidate_name.trim();
+    const cleanTitle = (!testimonial_title || testimonial_title === 'None' || !testimonial_title.trim()) ? null : testimonial_title.trim();
+
     await query(
       `UPDATE reviews SET 
          candidate_name = ?, country = ?, job_category = ?, testimonial_title = ?, 
          video_url = ?, thumbnail_url = ?, status = ?, updated_at = NOW() 
        WHERE id = ?;`,
       [
-        candidate_name?.trim() || 'Anonymous Candidate',
-        country || 'UAE',
-        job_category?.trim() || 'General',
-        testimonial_title?.trim() || 'Overseas Success Story',
+        cleanCandidate,
+        cleanCountry,
+        cleanCategory,
+        cleanTitle,
         video_url,
         thumbnail_url || null,
         status || 'published',
@@ -668,7 +678,7 @@ router.put('/reviews/:id', async (req, res) => {
     return res.json({ success: true, message: 'Review updated successfully' });
   } catch (err) {
     console.error('[Admin Update Review Error]:', err);
-    return res.status(500).json({ success: false, error: 'Failed to update review' });
+    return res.status(500).json({ success: false, error: err.message || 'Failed to update review' });
   }
 });
 

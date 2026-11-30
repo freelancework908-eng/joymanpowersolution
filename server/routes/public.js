@@ -303,7 +303,7 @@ router.get('/reviews', async (req, res) => {
     return res.json({ success: true, data: reviews });
   } catch (err) {
     console.error('[Public Reviews Error]:', err);
-    return res.status(500).json({ success: false, error: 'Failed to retrieve video reviews' });
+    return res.json({ success: true, data: [] });
   }
 });
 

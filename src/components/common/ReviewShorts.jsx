@@ -13,10 +13,11 @@ import {
   Video
 } from 'lucide-react'
 import { reviewService } from '../../services/reviewService'
+import { initialReviews } from '../../data/initialReviews'
 
 export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle }) => {
-  const [reviews, setReviews] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [reviews, setReviews] = useState(initialReviews.slice(0, limit))
+  const [loading, setLoading] = useState(false)
   const [activeVideoId, setActiveVideoId] = useState(null)
   const carouselRef = useRef(null)
 
@@ -26,15 +27,15 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
 
   const loadReviews = async () => {
     try {
-      setLoading(true)
       const { data } = await reviewService.getPublishedReviews()
-      if (data) {
+      if (data && Array.isArray(data) && data.length > 0) {
         setReviews(limit ? data.slice(0, limit) : data)
+      } else {
+        setReviews(limit ? initialReviews.slice(0, limit) : initialReviews)
       }
     } catch (err) {
       console.warn('Failed to load reviews:', err)
-    } finally {
-      setLoading(false)
+      setReviews(limit ? initialReviews.slice(0, limit) : initialReviews)
     }
   }
 
@@ -69,9 +70,9 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
     )
   }
 
-  if (!reviews || reviews.length === 0) {
-    return null
-  }
+  const displayReviews = (reviews && reviews.length > 0)
+    ? reviews
+    : (limit ? initialReviews.slice(0, limit) : initialReviews)
 
   return (
     <section className="py-14 sm:py-20 bg-[#F7F4FC] border-b border-[#E9EBF0] overflow-hidden">
@@ -81,13 +82,13 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DDD0F3] text-xs font-black text-[#321078]">
               <Video className="w-3.5 h-3.5 text-[#FFC900]" />
-              <span>Real Experiences</span>
+              <span>Job Reels & Experiences</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#26075D] tracking-tight">
-              {title || 'Candidate Success Stories'}
+              {title || 'Reels About the Jobs'}
             </h2>
             <p className="text-xs sm:text-sm text-[#58617F] max-w-2xl leading-relaxed">
-              {subtitle || 'Watch authentic short video testimonials from technicians, operators, and professionals deployed to UAE and Saudi Arabia.'}
+              {subtitle || 'Watch authentic video reels from technicians, operators, and professionals deployed to UAE and Saudi Arabia.'}
             </p>
           </div>
 
@@ -115,7 +116,7 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
                 to="/reviews"
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FFC900] hover:bg-[#F5B900] text-[#26075D] font-extrabold text-xs sm:text-sm transition-colors shadow-sm uppercase tracking-wide"
               >
-                <span>View All Reviews</span>
+                <span>View All Reels</span>
                 <ArrowRight className="w-4 h-4 stroke-[3]" />
               </Link>
             )}
@@ -128,7 +129,7 @@ export const ReviewShorts = ({ limit = 5, showViewAll = true, title, subtitle })
           className="flex gap-3.5 sm:gap-6 overflow-x-auto pb-6 pt-2 scrollbar-none snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-x"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {reviews.map((review) => {
+          {displayReviews.map((review) => {
             const isPlaying = activeVideoId === review.id
             return (
               <div
@@ -238,7 +239,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
           {/* Top Control Bar with Close and Country info */}
           <div className="absolute top-0 inset-x-0 p-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-center justify-between z-20">
             <div className="flex items-center gap-1.5 bg-[#26075D]/90 backdrop-blur-xs text-[#FFC900] text-[11px] font-black px-3 py-1 rounded-full border border-[#FFC900]/30">
-              <span>{review.country === 'UAE' ? '🇦🇪 UAE' : '🇸🇦 Saudi Arabia'}</span>
+              <span>{review.country === 'UAE' ? '🇦🇪 UAE' : review.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : (review.country || '🌐 Global')}</span>
             </div>
 
             <button
@@ -340,7 +341,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
           {/* Top Badges */}
           <div className="relative z-10 p-3.5 flex items-start justify-between gap-2">
             <span className="inline-flex items-center gap-1 bg-[#26075D]/90 backdrop-blur-xs text-[#FFC900] text-[11px] font-black px-3 py-1 rounded-full border border-[#FFC900]/30 shadow-xs">
-              <span>{review.country === 'UAE' ? '🇦🇪 UAE' : '🇸🇦 Saudi Arabia'}</span>
+              <span>{review.country === 'UAE' ? '🇦🇪 UAE' : review.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : (review.country || '🌐 Global')}</span>
             </span>
 
             {review.job_category && (
@@ -359,7 +360,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
               </div>
             </div>
             <span className="mt-2 text-[10px] font-black uppercase tracking-wider text-white bg-[#26075D]/80 backdrop-blur-xs px-3 py-0.5 rounded-full border border-white/20">
-              Watch Story
+              Watch Reel
             </span>
           </div>
 
@@ -381,7 +382,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
             )}
 
             <div className="pt-1.5 flex items-center justify-between text-[10px] text-slate-300 border-t border-white/15">
-              <span>Verified Deployment</span>
+              <span>Verified Job Reel</span>
               <span className="text-[#FFC900] font-bold">Play Video →</span>
             </div>
           </div>

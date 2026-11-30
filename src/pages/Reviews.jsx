@@ -58,21 +58,21 @@ export const Reviews = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3.5 sm:space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#FFC900] text-xs font-black">
             <ShieldCheck className="w-4 h-4 text-[#FFC900]" />
-            <span>Documented Candidate Testimonials</span>
+            <span>Job Reels & Work Experiences</span>
           </div>
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white">
-            Success Stories & Candidate Reviews
+            Reels About the Jobs
           </h1>
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
-            Listen directly to Indian technicians, operators, and engineering personnel who secured direct corporate sponsor visas for the United Arab Emirates and Saudi Arabia through Joy Manpower Solution.
+            Watch authentic video reels from Indian technicians, operators, and engineering personnel deployed to the United Arab Emirates and Saudi Arabia through Joy Manpower Solution.
           </p>
 
           <div className="pt-2 flex items-center gap-6 text-xs sm:text-sm text-slate-300 font-bold">
             <div>
-              <span className="text-[#FFC900] text-base font-black">🇦🇪 {uaeCount}</span> UAE Stories
+              <span className="text-[#FFC900] text-base font-black">🇦🇪 {uaeCount}</span> UAE Reels
             </div>
             <div>
-              <span className="text-[#FFC900] text-base font-black">🇸🇦 {saudiCount}</span> Saudi Arabia Stories
+              <span className="text-[#FFC900] text-base font-black">🇸🇦 {saudiCount}</span> Saudi Arabia Reels
             </div>
           </div>
         </div>

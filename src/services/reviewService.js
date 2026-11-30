@@ -1,4 +1,5 @@
 import { apiRequest } from './apiClient';
+import { initialReviews } from '../data/initialReviews';
 
 export const reviewService = {
   /**
@@ -7,9 +8,14 @@ export const reviewService = {
   async getPublishedReviews(filters = {}) {
     const { country, category } = filters;
     const { data, error } = await apiRequest('/api/public/reviews');
-    if (error) return { data: [], error };
 
-    let results = data || [];
+    let results = [];
+    if (!error && Array.isArray(data) && data.length > 0) {
+      results = data;
+    } else {
+      results = [...initialReviews];
+    }
+
     if (country && country !== 'All') {
       results = results.filter((r) => r.country === country);
     }

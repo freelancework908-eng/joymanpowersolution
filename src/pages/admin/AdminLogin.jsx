@@ -1,19 +1,16 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { 
-  Lock, 
   Mail, 
   ArrowLeft, 
   AlertCircle, 
   Loader2, 
-  KeyRound,
-  Database,
-  ShieldCheck
+  KeyRound
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 export const AdminLogin = () => {
-  const { login, isSupabaseConfigured } = useAuth()
+  const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -37,12 +34,6 @@ export const AdminLogin = () => {
     } else {
       setErrorMessage(result.error || 'Authentication failed. Please check credentials.')
     }
-  }
-
-  const handleFillDemo = () => {
-    setEmail('admin@joymanpowersolution.com')
-    setPassword('admin123')
-    setErrorMessage('')
   }
 
   return (
@@ -135,20 +126,6 @@ export const AdminLogin = () => {
             )}
           </button>
         </form>
-
-        {/* Demo Fast Login Shortcut */}
-        <div className="pt-2 border-t border-white/10 text-center space-y-2">
-          <p className="text-[11px] text-slate-400">
-            For testing or evaluation:
-          </p>
-          <button
-            type="button"
-            onClick={handleFillDemo}
-            className="w-full py-2 px-3 bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold rounded-xl border border-white/10 transition-colors"
-          >
-            Fill Demo Credentials (admin@joymanpowersolution.com / admin123)
-          </button>
-        </div>
       </div>
     </div>
   )

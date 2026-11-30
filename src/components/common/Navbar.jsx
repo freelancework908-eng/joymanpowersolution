@@ -31,7 +31,7 @@ export const Navbar = () => {
     { name: 'Foreign Jobs', path: '/jobs' },
     { name: 'Our Services', path: '/#services' },
     { name: 'Gallery', path: '/gallery' },
-    { name: 'Testimonials', path: '/reviews' },
+    { name: 'Job Reels', path: '/reviews' },
     { name: 'Contact Us', path: '/contact' }
   ]
 

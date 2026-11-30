@@ -211,7 +211,7 @@ export const Footer = () => {
               </li>
               <li>
                 <Link to="/reviews" className="text-slate-300 hover:text-[#FFC900] transition-colors">
-                  Candidate Success Stories
+                  Reels About the Jobs
                 </Link>
               </li>
               <li>

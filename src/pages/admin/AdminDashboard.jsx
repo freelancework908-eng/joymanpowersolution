@@ -74,7 +74,7 @@ export const AdminDashboard = () => {
             Admin Management Dashboard
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
-            Monitor verified vacancies for UAE (Dubai) & Saudi Arabia, candidate applications, gallery, and reviews.
+            Monitor verified vacancies for UAE (Dubai) & Saudi Arabia, candidate applications, gallery, and job reels.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export const AdminDashboard = () => {
             className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border border-white/20 transition-colors"
           >
             <Film className="w-4 h-4 text-[#FFC900]" />
-            <span>Reviews</span>
+            <span>Job Reels</span>
           </Link>
           <Link
             to="/admin/gallery"
@@ -247,16 +247,16 @@ export const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Customer Reviews Status Card */}
+        {/* Reels About the Jobs Status Card */}
         <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Film className="w-4 h-4 text-[#321078]" />
-                <h3 className="font-black text-[#26075D] text-sm sm:text-base">Candidate Video Testimonials</h3>
+                <h3 className="font-black text-[#26075D] text-sm sm:text-base">Reels About the Jobs</h3>
               </div>
               <p className="text-xs text-slate-500">
-                Vertical 9:16 Shorts & Client Testimonials
+                Vertical 9:16 Shorts & Job Reels
               </p>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-[#F7F4FC] text-[#321078] border border-[#DDD0F3] text-xs font-bold">
@@ -285,13 +285,13 @@ export const AdminDashboard = () => {
 
           <div className="pt-2 flex items-center justify-between border-t border-slate-100">
             <span className="text-[11px] text-slate-400">
-              Only published videos appear publicly
+              Only published reels appear publicly
             </span>
             <Link
               to="/admin/reviews"
               className="text-xs font-bold text-[#321078] hover:text-[#26075D] flex items-center gap-1"
             >
-              <span>Manage Reviews</span>
+              <span>Manage Reels</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

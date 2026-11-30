@@ -16,12 +16,12 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const {
-  B2_ENDPOINT,
-  B2_REGION,
-  B2_BUCKET_NAME,
-  B2_APPLICATION_KEY_ID,
-  B2_APPLICATION_KEY,
-  B2_PREFIX
+  B2_ENDPOINT = 'https://s3.us-east-005.backblazeb2.com',
+  B2_REGION = 'us-east-005',
+  B2_BUCKET_NAME = 'joymanpowersolution',
+  B2_APPLICATION_KEY_ID = '00541f69f3a68e10000000002',
+  B2_APPLICATION_KEY = 'K005kPSKHlg08PigTOQ6Ia93WyA2jRg',
+  B2_PREFIX = 'joyman'
 } = process.env;
 
 const bucket = B2_BUCKET_NAME || 'joymanpowersolution';

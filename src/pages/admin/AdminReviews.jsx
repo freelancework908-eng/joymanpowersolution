@@ -127,9 +127,9 @@ export const AdminReviews = () => {
   const openEditModal = (review) => {
     setEditingReview(review)
     setFormData({
-      candidate_name: review.candidate_name || '',
-      country: review.country || '',
-      job_category: review.job_category || '',
+      candidate_name: (review.candidate_name && !['anonymous candidate', 'anonymous', 'none'].includes(review.candidate_name.toLowerCase())) ? review.candidate_name : '',
+      country: (review.country && !['general', 'none'].includes(review.country.toLowerCase())) ? review.country : '',
+      job_category: (review.job_category && !['general', 'none', 'no category'].includes(review.job_category.toLowerCase())) ? review.job_category : '',
       testimonial_title: review.testimonial_title || '',
       video_url: review.video_url || '',
       thumbnail_url: review.thumbnail_url || '',
@@ -298,15 +298,15 @@ export const AdminReviews = () => {
         }
       }
 
-      const cleanCountry = (!formData.country || formData.country.trim() === '' || formData.country.trim().toLowerCase() === 'none')
+      const cleanCountry = (!formData.country || formData.country.trim() === '' || ['none', 'general', 'all'].includes(formData.country.trim().toLowerCase()))
         ? null
         : formData.country.trim()
 
-      const cleanCategory = (!formData.job_category || formData.job_category.trim() === '' || formData.job_category.trim().toLowerCase() === 'none')
+      const cleanCategory = (!formData.job_category || formData.job_category.trim() === '' || ['none', 'general', 'no category'].includes(formData.job_category.trim().toLowerCase()))
         ? null
         : formData.job_category.trim()
 
-      const cleanCandidate = (!formData.candidate_name || formData.candidate_name.trim() === '' || formData.candidate_name.trim().toLowerCase() === 'none')
+      const cleanCandidate = (!formData.candidate_name || formData.candidate_name.trim() === '' || ['none', 'anonymous candidate', 'anonymous'].includes(formData.candidate_name.trim().toLowerCase()))
         ? null
         : formData.candidate_name.trim()
 
@@ -522,9 +522,11 @@ export const AdminReviews = () => {
 
                   {/* Top Badges */}
                   <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-xs">
-                      {r.country === 'UAE' ? '🇦🇪 UAE' : r.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : (r.country || '🌐 General')}
-                    </span>
+                    {r.country && !['none', 'general', 'all'].includes(r.country.toLowerCase()) ? (
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-xs">
+                        {r.country === 'UAE' ? '🇦🇪 UAE' : r.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : r.country}
+                      </span>
+                    ) : <span />}
 
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -546,13 +548,13 @@ export const AdminReviews = () => {
 
                   {/* Bottom Text Over Thumbnail */}
                   <div className="absolute bottom-2.5 inset-x-2.5 text-white space-y-0.5">
-                    {r.candidate_name && (
+                    {r.candidate_name && !['anonymous candidate', 'anonymous', 'none'].includes(r.candidate_name.toLowerCase()) && (
                       <div className="font-bold text-xs truncate flex items-center gap-1">
                         <span>{r.candidate_name}</span>
                         <CheckCircle2 className="w-3 h-3 text-secondary-400 shrink-0" />
                       </div>
                     )}
-                    {r.job_category && (
+                    {r.job_category && !['general', 'none', 'no category'].includes(r.job_category.toLowerCase()) && (
                       <div className="text-[10px] text-slate-300 truncate">{r.job_category}</div>
                     )}
                   </div>
@@ -562,7 +564,7 @@ export const AdminReviews = () => {
                 <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
                     <h4 className="text-xs font-bold text-charcoal-800 line-clamp-2">
-                      {r.testimonial_title || 'Untitled Testimonial'}
+                      {r.testimonial_title || 'Job Reel'}
                     </h4>
                     <p className="text-[10px] text-slate-400 mt-1">
                       Uploaded: {new Date(r.created_at).toLocaleDateString()}
@@ -871,7 +873,7 @@ export const AdminReviews = () => {
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-charcoal-800 bg-white focus:outline-none focus:border-primary-500 font-medium"
                   >
-                    <option value="">None / General</option>
+                    <option value="">None</option>
                     <option value="UAE">🇦🇪 UAE (Dubai)</option>
                     <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
                   </select>
@@ -889,7 +891,7 @@ export const AdminReviews = () => {
                     onChange={(e) => setFormData({ ...formData, job_category: e.target.value })}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-charcoal-800 bg-white focus:outline-none focus:border-primary-500 font-medium"
                   >
-                    <option value="">None / No Category</option>
+                    <option value="">None</option>
                     {CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
                         {cat}

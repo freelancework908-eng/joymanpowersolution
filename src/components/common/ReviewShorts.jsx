@@ -238,9 +238,11 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
 
           {/* Top Control Bar with Close and Country info */}
           <div className="absolute top-0 inset-x-0 p-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent flex items-center justify-between z-20">
-            <div className="flex items-center gap-1.5 bg-[#26075D]/90 backdrop-blur-xs text-[#FFC900] text-[11px] font-black px-3 py-1 rounded-full border border-[#FFC900]/30">
-              <span>{review.country === 'UAE' ? '🇦🇪 UAE' : review.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : (review.country || '🌐 Global')}</span>
-            </div>
+            {review.country && !['general', 'none', 'all'].includes(review.country.toLowerCase()) ? (
+              <div className="flex items-center gap-1.5 bg-[#26075D]/90 backdrop-blur-xs text-[#FFC900] text-[11px] font-black px-3 py-1 rounded-full border border-[#FFC900]/30">
+                <span>{review.country === 'UAE' ? '🇦🇪 UAE' : review.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : review.country}</span>
+              </div>
+            ) : <div />}
 
             <button
               onClick={handleClose}
@@ -301,7 +303,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
                 </span>
               </div>
 
-              {review.candidate_name && (
+              {review.candidate_name && !['anonymous candidate', 'anonymous', 'none'].includes(review.candidate_name.toLowerCase()) && (
                 <span className="text-[11px] font-bold text-white truncate max-w-[110px]">
                   {review.candidate_name}
                 </span>
@@ -325,7 +327,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
           {review.thumbnail_url ? (
             <img
               src={review.thumbnail_url}
-              alt={review.testimonial_title || review.candidate_name || 'Candidate Review Video'}
+              alt={review.testimonial_title || review.candidate_name || 'Job Reel Video'}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
             />
@@ -340,11 +342,13 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
 
           {/* Top Badges */}
           <div className="relative z-10 p-3.5 flex items-start justify-between gap-2">
-            <span className="inline-flex items-center gap-1 bg-[#26075D]/90 backdrop-blur-xs text-[#FFC900] text-[11px] font-black px-3 py-1 rounded-full border border-[#FFC900]/30 shadow-xs">
-              <span>{review.country === 'UAE' ? '🇦🇪 UAE' : review.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : (review.country || '🌐 Global')}</span>
-            </span>
+            {review.country && !['general', 'none', 'all'].includes(review.country.toLowerCase()) ? (
+              <span className="inline-flex items-center gap-1 bg-[#26075D]/90 backdrop-blur-xs text-[#FFC900] text-[11px] font-black px-3 py-1 rounded-full border border-[#FFC900]/30 shadow-xs">
+                <span>{review.country === 'UAE' ? '🇦🇪 UAE' : review.country === 'Saudi Arabia' ? '🇸🇦 Saudi Arabia' : review.country}</span>
+              </span>
+            ) : <span />}
 
-            {review.job_category && (
+            {review.job_category && !['general', 'none', 'no category'].includes(review.job_category.toLowerCase()) && (
               <span className="bg-[#321078]/85 backdrop-blur-xs text-white text-[10px] font-bold px-2 py-0.5 rounded-md border border-white/20 shadow-xs truncate max-w-[120px]">
                 {review.job_category}
               </span>
@@ -366,7 +370,7 @@ export const ReviewVideoCard = ({ review, isPlaying, onPlay, onStop }) => {
 
           {/* Bottom Card Content */}
           <div className="relative z-10 p-4 space-y-1 text-white">
-            {review.candidate_name && (
+            {review.candidate_name && !['anonymous candidate', 'anonymous', 'none'].includes(review.candidate_name.toLowerCase()) && (
               <div className="flex items-center gap-1.5">
                 <span className="font-extrabold text-sm sm:text-base text-white tracking-tight">
                   {review.candidate_name}

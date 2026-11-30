@@ -609,10 +609,10 @@ router.post('/reviews', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Video file URL is required' });
     }
 
-    const cleanCountry = (!country || country === 'None' || !country.trim()) ? null : country.trim();
-    const cleanCategory = (!job_category || job_category === 'None' || !job_category.trim()) ? null : job_category.trim();
-    const cleanCandidate = (!candidate_name || candidate_name === 'None' || !candidate_name.trim()) ? null : candidate_name.trim();
-    const cleanTitle = (!testimonial_title || testimonial_title === 'None' || !testimonial_title.trim()) ? null : testimonial_title.trim();
+    const cleanCountry = (!country || !country.trim() || ['none', 'general', 'all'].includes(country.trim().toLowerCase())) ? null : country.trim();
+    const cleanCategory = (!job_category || !job_category.trim() || ['none', 'general', 'no category'].includes(job_category.trim().toLowerCase())) ? null : job_category.trim();
+    const cleanCandidate = (!candidate_name || !candidate_name.trim() || ['none', 'anonymous candidate', 'anonymous'].includes(candidate_name.trim().toLowerCase())) ? null : candidate_name.trim();
+    const cleanTitle = (!testimonial_title || !testimonial_title.trim() || testimonial_title.trim().toLowerCase() === 'none') ? null : testimonial_title.trim();
 
     const result = await query(
       `INSERT INTO reviews 
@@ -653,10 +653,10 @@ router.put('/reviews/:id', async (req, res) => {
       status,
     } = req.body;
 
-    const cleanCountry = (!country || country === 'None' || !country.trim()) ? null : country.trim();
-    const cleanCategory = (!job_category || job_category === 'None' || !job_category.trim()) ? null : job_category.trim();
-    const cleanCandidate = (!candidate_name || candidate_name === 'None' || !candidate_name.trim()) ? null : candidate_name.trim();
-    const cleanTitle = (!testimonial_title || testimonial_title === 'None' || !testimonial_title.trim()) ? null : testimonial_title.trim();
+    const cleanCountry = (!country || !country.trim() || ['none', 'general', 'all'].includes(country.trim().toLowerCase())) ? null : country.trim();
+    const cleanCategory = (!job_category || !job_category.trim() || ['none', 'general', 'no category'].includes(job_category.trim().toLowerCase())) ? null : job_category.trim();
+    const cleanCandidate = (!candidate_name || !candidate_name.trim() || ['none', 'anonymous candidate', 'anonymous'].includes(candidate_name.trim().toLowerCase())) ? null : candidate_name.trim();
+    const cleanTitle = (!testimonial_title || !testimonial_title.trim() || testimonial_title.trim().toLowerCase() === 'none') ? null : testimonial_title.trim();
 
     await query(
       `UPDATE reviews SET 
